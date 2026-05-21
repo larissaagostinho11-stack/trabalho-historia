@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>História da Música</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
+
+  :root {
+    --bg: #0a0a0f;
+    --surface: #13131c;
+    --surface2: #1c1c2e;
+    --border: #2a2a45;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-dim: #7a6030;
+    --cream: #f5edd8;
+    --text: #e8e0d0;
+    --text-dim: #8a8070;
+    --accent-ancient: #8b4513;
+    --accent-classical: #1a5276;
+    --accent-romantic: #6c2f7a;
+    --white-key: #f0ead6;
+    --black-key: #1a1a1a;
+    --key-active: #c9a84c;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.5;
+  }
+
+  /* ── HEADER ── */
+  header {
+    text-align: center;
+    padding: 80px 20px 60px;
+    position: relative;
+    border-bottom: 1px solid var(--border);
+    background: radial-gradient(ellipse 80% 50% at 50% 0%, #1c1520 0%, transparent 70%);
+  }
+
+  .header-ornament {
+    font-size: 24px;
+    color: var(--gold-dim);
+    letter-spacing: 12px;
+    margin-bottom: 24px;
+    opacity: 0.7;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1;
+    color: var(--cream);
+    letter-spacing: -1px;
+  }
+
+  h1 span {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .subtitle {
+    margin-top: 20px;
+    font-size: 1.05rem;
+    color: var(--text-dim);
+    font-weight: 300;
+    letter-spacing: 0.5px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .header-line {
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 28px auto 0;
+  }
+
+  /* ── NAV TABS ── */
+  nav {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    padding: 0 20px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .nav-btn {
+    background: none;
+    border: none;
+    color: var(--text-dim);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 18px 32px;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s;
+    text-transform: uppercase;
+  }
+
+  .nav-btn:hover { color: var(--text); }
+
+  .nav-btn.active {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+
+  /* ── SECTIONS ── */
+  .section {
+    display: none;
+    padding: 60px 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section.active { display: block; }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 8px;
+  }
+
+  .section-sub {
+    color: var(--text-dim);
+    font-size: 0.95rem;
+    margin-bottom: 48px;
+  }
+
+  /* ── MELODY CARDS ── */
+  .melody-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+
+  .melody-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .melody-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--card-color, var(--gold));
+  }
+
+  .melody-card:hover {
+    border-color: var(--card-color, var(--gold));
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+  }
+
+  .melody-card.selected {
+    border-color: var(--card-color, var(--gold));
+    background: var(--surface2);
+    box-shadow: 0 0 0 1px var(--card-color, var(--gold)), 0 12px 40px rgba(0,0,0,0.4);
+  }
+
+  .card-era {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--card-color, var(--gold));
+    margin-bottom: 8px;
+  }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+
+  .card-desc {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    line-height: 1.6;
+    margin-bottom: 14px;
+  }
+
+  .card-notes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .note-badge {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+
+  /* ── PIANO ── */
+  .piano-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px 24px;
+    margin-bottom: 32px;
+  }
+
+  .piano-controls {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+
+  .ctrl-btn {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 500;
+    padding: 10px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .ctrl-btn:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .ctrl-btn.playing {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--bg);
+  }
+
+  .piano-status {
+    margin-left: auto;
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    font-family: 'DM Mono', monospace;
+  }
+
+  .piano-container {
+    overflow-x: auto;
+    padding-bottom: 10px;
+  }
+
+  .piano {
+    display: flex;
+    position: relative;
+    height: 180px;
+    width: max-content;
+    margin: 0 auto;
+    user-select: none;
+  }
+
+  .white-key {
+    width: 52px;
+    height: 180px;
+    background: linear-gradient(180deg, var(--white-key) 0%, #d8d0b8 100%);
+    border: 1px solid #b0a888;
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    cursor: pointer;
+    position: relative;
+    transition: background 0.08s;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 10px;
+    box-shadow: 2px 4px 6px rgba(0,0,0,0.3);
+    flex-shrink: 0;
+  }
+
+  .white-key:hover { background: linear-gradient(180deg, #f8f0d8 0%, #e8e0c8 100%); }
+
+  .white-key.active {
+    background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 100%) !important;
+    box-shadow: 0 0 20px rgba(201,168,76,0.5);
+  }
+
+  .white-key .key-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: #888;
+    pointer-events: none;
+  }
+
+  .white-key.active .key-label { color: var(--bg); }
+
+  .black-key {
+    width: 34px;
+    height: 110px;
+    background: linear-gradient(180deg, #2a2a2a 0%, #111 100%);
+    border-radius: 0 0 6px 6px;
+    cursor: pointer;
+    position: absolute;
+    z-index: 2;
+    transition: background 0.08s;
+    box-shadow: 2px 6px 8px rgba(0,0,0,0.6);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 8px;
+  }
+
+  .black-key:hover { background: linear-gradient(180deg, #3a3a3a 0%, #1a1a1a 100%); }
+
+  .black-key.active {
+    background: linear-gradient(180deg, var(--gold) 0%, var(--gold-dim) 100%) !important;
+    box-shadow: 0 0 16px rgba(201,168,76,0.5);
+  }
+
+  .black-key .key-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    color: #555;
+    pointer-events: none;
+  }
+
+  .black-key.active .key-label { color: var(--bg); }
+
+  /* ── PUZZLE ── */
+  .puzzle-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px 24px;
+  }
+
+  .puzzle-melody-select {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+
+  .puz-sel-btn {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    padding: 9px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .puz-sel-btn:hover { border-color: var(--gold); color: var(--text); }
+  .puz-sel-btn.active { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.08); }
+
+  .puzzle-instructions {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    font-size: 0.9rem;
+    color: var(--text-dim);
+    line-height: 1.7;
+  }
+
+  .puzzle-instructions strong { color: var(--gold); }
+
+  .puzzle-area {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+
+  @media(max-width: 700px) {
+    .puzzle-area { grid-template-columns: 1fr; }
+  }
+
+  .puzzle-col-title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 12px;
+  }
+
+  .puzzle-slots {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 200px;
+  }
+
+  .measure-slot {
+    background: var(--surface2);
+    border: 2px dashed var(--border);
+    border-radius: 8px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    color: var(--text-dim);
+    font-size: 0.8rem;
+  }
+
+  .measure-slot.drag-over {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.08);
+  }
+
+  .measure-piece {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: grab;
+    transition: all 0.2s;
+    user-select: none;
+  }
+
+  .measure-piece:hover { border-color: var(--gold); transform: scale(1.02); }
+  .measure-piece:active { cursor: grabbing; }
+
+  .measure-piece.dragging {
+    opacity: 0.4;
+    transform: scale(0.98);
+  }
+
+  .measure-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    flex-shrink: 0;
+  }
+
+  .measure-label {
+    font-size: 0.85rem;
+    color: var(--text);
+    flex: 1;
+  }
+
+  .measure-play-btn {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    border-radius: 6px;
+    padding: 4px 10px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+
+  .measure-play-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+  .puzzle-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .verify-btn {
+    background: var(--gold);
+    border: none;
+    color: var(--bg);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 12px 28px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .verify-btn:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  .reset-btn {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    padding: 12px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .reset-btn:hover { border-color: var(--text-dim); color: var(--text); }
+
+  .puzzle-feedback {
+    display: none;
+    padding: 16px 20px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-top: 16px;
+    animation: fadeIn 0.4s ease;
+  }
+
+  .puzzle-feedback.correct {
+    display: block;
+    background: rgba(80,200,120,0.1);
+    border: 1px solid rgba(80,200,120,0.3);
+    color: #7be3a0;
+  }
+
+  .puzzle-feedback.wrong {
+    display: block;
+    background: rgba(220,80,80,0.1);
+    border: 1px solid rgba(220,80,80,0.3);
+    color: #f09090;
+  }
+
+  /* ── SCORE DISPLAY ── */
+  .score-display {
+    display: flex;
+    gap: 6px;
+    margin-top: 16px;
+  }
+
+  .score-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--border);
+    transition: background 0.3s;
+  }
+
+  .score-dot.correct { background: #7be3a0; }
+  .score-dot.wrong { background: #f09090; }
+
+  /* ── ABOUT SECTION ── */
+  .timeline {
+    position: relative;
+    padding-left: 40px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 16px;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg, var(--gold), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 40px;
+    animation: fadeIn 0.5s ease;
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -31px;
+    top: 4px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid var(--bg);
+    box-shadow: 0 0 12px rgba(201,168,76,0.4);
+  }
+
+  .timeline-era {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+
+  .timeline-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--cream);
+    margin-bottom: 10px;
+  }
+
+  .timeline-text {
+    font-size: 0.9rem;
+    color: var(--text-dim);
+    line-height: 1.8;
+    max-width: 600px;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(201,168,76,0.4); }
+    50% { box-shadow: 0 0 0 8px rgba(201,168,76,0); }
+  }
+
+  .playing-pulse { animation: pulse 0.5s ease; }
+
+  /* ── SCORE / PARTITURA SECTION ── */
+  .scores-section {
+    margin-bottom: 40px;
+  }
+
+  .scores-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-dim);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+    margin-bottom: 16px;
+  }
+
+  .scores-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 18px;
+  }
+
+  .score-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.25s, box-shadow 0.25s;
+    position: relative;
+  }
+
+  .score-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--sc, var(--gold));
+  }
+
+  .score-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 40px rgba(0,0,0,0.45);
+  }
+
+  .score-era {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--sc, var(--gold));
+    padding: 14px 16px 0;
+  }
+
+  .score-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--cream);
+    padding: 4px 16px 12px;
+    line-height: 1.3;
+  }
+
+  .score-img-wrap {
+    background: #f5f0e8;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 90px;
+  }
+
+  .score-img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 4px;
+    image-rendering: crisp-edges;
+  }
+
+  .score-caption {
+    font-size: 0.76rem;
+    color: var(--text-dim);
+    padding: 10px 16px 14px;
+    line-height: 1.5;
+    font-style: italic;
+  }
+
+  /* remove measure-num since we no longer show it */
+  .measure-num { display: none; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 40px 20px;
+    border-top: 1px solid var(--border);
+    color: var(--text-dim);
+    font-size: 0.82rem;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--gold-dim); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-ornament">♩ ♪ ♫ ♬</div>
+  <h1>História da <span>Música</span></h1>
+  <p class="subtitle">A partir de excertos históricos trabalhe com as melodias</p>
+  <div class="header-line"></div>
+</header>
+
+<nav>
+  <button class="nav-btn active" onclick="showSection('piano')">🎹 Piano Interativo</button>
+  <button class="nav-btn" onclick="showSection('puzzle')">🎼 Quebra-Cabeça</button>
+  <button class="nav-btn" onclick="showSection('about')">📜 Linha do Tempo</button>
+</nav>
+
+<div id="sec-piano" class="section active">
+  <p class="section-title">Piano Interativo</p>
+  <p class="section-sub">Escolha uma melodia histórica e ouça ou toque no piano.</p>
+
+  <div class="melody-cards">
+    <div class="melody-card" id="card-0" style="--card-color:#c0622a" onclick="selectMelody(0)">
+      <div class="card-era">Música Antiga · c. 1400 a.C.</div>
+      <div class="card-title">Hurrian Hymn</div>
+      <div class="card-desc">Descoberto na Síria em 1950, é considerado o registro musical mais antigo do mundo. Gravado em tábuas cuneiformes sumérias, o hino é dedicado à deusa Nikkal e apresenta uma escala de 9 notas distintas, surpreendendo musicólogos pela sua sofisticação harmônica.</div>
+      <div class="card-notes">
+        <span class="note-badge">E5</span><span class="note-badge">F5</span><span class="note-badge">D5</span>
+        <span class="note-badge">C5</span><span class="note-badge">B4</span><span class="note-badge">A4</span><span class="note-badge">F4</span>
+        <!-- Comp.1: semicolcheias E5 F5 ×4 | Comp.2: colcheias F5 E5 D5 C5 C5 B4 A4 F4 -->
+      </div>
+    </div>
+    <div class="melody-card" id="card-1" style="--card-color:#2a6c9e" onclick="selectMelody(1)">
+      <div class="card-era">Música Clássica · 1788</div>
+      <div class="card-title">Sonata Nº16 — Mozart</div>
+      <div class="card-desc">Composta por Wolfgang Amadeus Mozart, a "Sonata Facile" é uma das peças mais tocadas no ensino do piano. Escrita em Dó Maior, destaca-se pela leveza, clareza melódica e equilíbrio formal típicos do Classicismo. O primeiro movimento em Allegro apresenta o célebre tema inicial.</div>
+      <div class="card-notes">
+        <span class="note-badge">C5</span><span class="note-badge">E5</span><span class="note-badge">G5</span>
+        <span class="note-badge">B4</span><span class="note-badge">D5</span><span class="note-badge">A5</span>
+        <span class="note-badge">C6</span><span class="note-badge">F5</span>
+        <!-- C1: Mín.C5 Sem.E5 G5 | C2: SemP.B4 SC.C5 D5 Sem.C5 | C3: Mín.A5 Sem.G5 C6 | C4: Sem.G5 Col.F5 SC.E5 F5 Sem.E5 -->
+      </div>
+    </div>
+    <div class="melody-card" id="card-2" style="--card-color:#7a2f8a" onclick="selectMelody(2)">
+      <div class="card-era">Música Romântica · 1808</div>
+      <div class="card-title">5ª Sinfonia — Beethoven</div>
+      <div class="card-desc">Um dos inícios mais reconhecíveis da história da música ocidental. Ludwig van Beethoven compôs sua 5ª Sinfonia em Dó Menor ao longo de quatro anos. O motivo inicial de quatro notas — "tá-tá-tá-TAAÁ" — simboliza, segundo a lenda, o "destino batendo à porta".</div>
+      <div class="card-notes">
+        <span class="note-badge">G4</span><span class="note-badge">G4</span><span class="note-badge">G4</span><span class="note-badge">Eb4</span>
+        <span class="note-badge">F4</span><span class="note-badge">F4</span><span class="note-badge">F4</span><span class="note-badge">D4</span>
+        <!-- G4 G4 G4 Eb4 | F4 F4 F4 D4 -->
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ── EXCERTOS DAS PARTITURAS ── -->
+  <div class="scores-section">
+    <div class="scores-title">Excertos das Partituras</div>
+    <div class="scores-grid">
+      <div class="score-card" style="--sc:#c0622a">
+        <div class="score-era">Música Antiga · c. 1400 a.C.</div>
+        <div class="score-name">Hurrian Hymn (Hino de Ugarit)</div>
+        <div class="score-img-wrap">
+          <img src="data:image/png;base64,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" alt="Partitura Hurrian Hymn" class="score-img"/>
+        </div>
+        <div class="score-caption">Reconstrução moderna do Hino Hurriano No.6 em notação ocidental</div>
+      </div>
+      <div class="score-card" style="--sc:#2a6c9e">
+        <div class="score-era">Música Clássica · 1788</div>
+        <div class="score-name">Sonata Nº16 em Dó Maior — Mozart</div>
+        <div class="score-img-wrap">
+          <img src="data:image/png;base64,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" alt="Partitura Mozart Sonata K.545" class="score-img"/>
+        </div>
+        <div class="score-caption">Movimento I — Allegro (K.545), tema inicial da Sonata Facile</div>
+      </div>
+      <div class="score-card" style="--sc:#7a2f8a">
+        <div class="score-era">Música Romântica · 1808</div>
+        <div class="score-name">5ª Sinfonia em Dó Menor — Beethoven</div>
+        <div class="score-img-wrap">
+          <img src="data:image/png;base64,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" alt="Partitura Beethoven 5ª Sinfonia" class="score-img"/>
+        </div>
+        <div class="score-caption">Movimento I — Allegro con brio, o célebre motivo inicial de quatro notas</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="piano-wrap">
+    <div class="piano-controls">
+      <button class="ctrl-btn" id="play-btn" onclick="togglePlay()">▶ Reproduzir Melodia</button>
+      <button class="ctrl-btn" onclick="stopPlay()">⬛ Parar</button>
+      <span class="piano-status" id="piano-status">Selecione uma melodia acima</span>
+    </div>
+    <div class="piano-container">
+      <div class="piano" id="piano"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── PUZZLE SECTION ─── -->
+<div id="sec-puzzle" class="section">
+  <p class="section-title">Quebra-Cabeça Musical</p>
+  <p class="section-sub">Ouça os trechos e organize os compassos na ordem correta.</p>
+
+  <div class="puzzle-melody-select">
+    <button class="puz-sel-btn active" id="puz-btn-0" onclick="selectPuzzle(0)">Hurrian Hymn</button>
+    <button class="puz-sel-btn" id="puz-btn-1" onclick="selectPuzzle(1)">Sonata Nº16 — Mozart</button>
+    <button class="puz-sel-btn" id="puz-btn-2" onclick="selectPuzzle(2)">5ª Sinfonia — Beethoven</button>
+  </div>
+
+  <div class="puzzle-instructions">
+    <strong>Como jogar:</strong> Ouça cada compasso clicando em ▶. Arraste os compassos da coluna <strong>Trechos</strong> para a coluna <strong>Sua Ordem</strong> na sequência correta. Depois clique em <strong>Verificar</strong>.
+  </div>
+
+  <div class="puzzle-wrap">
+    <div class="puzzle-area">
+      <div>
+        <div class="puzzle-col-title">Trechos (embaralhados)</div>
+        <div class="puzzle-slots" id="pool-slots"></div>
+      </div>
+      <div>
+        <div class="puzzle-col-title">Sua Ordem →</div>
+        <div class="puzzle-slots" id="answer-slots"></div>
+      </div>
+    </div>
+    <div class="puzzle-actions">
+      <button class="verify-btn" onclick="verifyPuzzle()">Verificar Ordem</button>
+      <button class="reset-btn" onclick="resetPuzzle()">↺ Recomeçar</button>
+    </div>
+    <div class="puzzle-feedback" id="puzzle-feedback"></div>
+    <div class="score-display" id="score-display"></div>
+  </div>
+</div>
+
+<!-- ─── ABOUT SECTION ─── -->
+<div id="sec-about" class="section">
+  <p class="section-title">Linha do Tempo Musical</p>
+  <p class="section-sub">Uma viagem pelos períodos históricos das três melodias estudadas.</p>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot" style="background:#c0622a"></div>
+      <div class="timeline-era">c. 1400 a.C. — Música da Antiguidade</div>
+      <div class="timeline-title">O Hino de Ugarit</div>
+      <div class="timeline-text">
+        A música na Antiguidade servia a propósitos religiosos e rituais. O Hino de Ugarit, também chamado de "Hurrian Hymn No.6", foi descoberto na cidade de Ugarit (atual Síria) e transcrito em cuneiforme. Musicólogos conseguiram reconstruí-lo a partir de instruções de afinação para a lira babilônica. Ele revela que as civilizações antigas já possuíam teoria musical elaborada — com escalas, modos e até ornamentações.
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot" style="background:#2a6c9e"></div>
+      <div class="timeline-era">Séc. XVIII — Classicismo</div>
+      <div class="timeline-title">Mozart e a Sonata Facile</div>
+      <div class="timeline-text">
+        O Classicismo (1750–1820) valoriza o equilíbrio, a clareza e a simetria formal. Mozart compôs a Sonata K.545 em 1788 como peça pedagógica — "para principiantes". Apesar da aparente simplicidade, a obra demonstra todos os princípios da forma-sonata: exposição, desenvolvimento e recapitulação. É um modelo do estilo galante que dominou a Europa antes do Romantismo.
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot" style="background:#7a2f8a"></div>
+      <div class="timeline-era">Séc. XIX — Romantismo</div>
+      <div class="timeline-title">Beethoven e a 5ª Sinfonia</div>
+      <div class="timeline-text">
+        O Romantismo (1820–1900) valoriza a emoção, o drama e a expressão individual. A 5ª Sinfonia de Beethoven, estreada em 1808, marca a transição do Classicismo para o Romantismo. Sua estrutura inovadora, com os quatro movimentos interligados, e a intensidade expressiva abriram caminho para toda a música orquestral posterior. O motivo inicial de quatro notas é um dos fragmentos mais estudados em teoria musical.
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>🎼 História da Música — Site Educacional Interativo</p>
+  <p style="margin-top:6px; opacity:0.5">Criado para fins pedagógicos</p>
+</footer>
+
+<script>
+// ══════════════════════════════════════════════════════
+//  AUDIO ENGINE  (Web Audio API)
+// ══════════════════════════════════════════════════════
+const AudioContext = window.AudioContext || window.webkitAudioContext;
+let ctx = null;
+
+function getCtx() {
+  if (!ctx) ctx = new AudioContext();
+  if (ctx.state === 'suspended') ctx.resume();
+  return ctx;
+}
+
+// Note frequencies (A4 = 440Hz)
+const NOTE_FREQ = {
+  'C3':130.81,'D3':146.83,'E3':164.81,'F3':174.61,'G3':196.00,'A3':220.00,'B3':246.94,
+  'C#3':138.59,'D#3':155.56,'Eb3':155.56,'F#3':185.00,'G#3':207.65,'A#3':233.08,'Bb3':233.08,
+  'C4':261.63,'D4':293.66,'E4':329.63,'F4':349.23,'G4':392.00,'A4':440.00,'B4':493.88,
+  'C#4':277.18,'D#4':311.13,'Eb4':311.13,'F#4':369.99,'G#4':415.30,'A#4':466.16,'Bb4':466.16,
+  'C5':523.25,'D5':587.33,'E5':659.25,'F5':698.46,'G5':783.99,'A5':880.00,'B5':987.77,
+  'C#5':554.37,'D#5':622.25,'Eb5':622.25,'F#5':739.99,'G#5':830.61,'A#5':932.33,'Bb5':932.33,
+  'C6':1046.50,'D6':1174.66,'E6':1318.51,'F6':1396.91,'G6':1567.98,'A6':1760.00,'B6':1975.53,
+  'C#6':1108.73,'D#6':1244.51,'Eb6':1244.51,'F#6':1479.98,'G#6':1661.22,'A#6':1864.66,'Bb6':1864.66,
+};
+
+function playNote(noteName, duration = 0.4, startTime = null) {
+  const ac = getCtx();
+  const freq = NOTE_FREQ[noteName];
+  if (!freq) return;
+  const t = startTime !== null ? startTime : ac.currentTime;
+
+  const osc = ac.createOscillator();
+  const gain = ac.createGain();
+  const filter = ac.createBiquadFilter();
+
+  osc.type = 'triangle';
+  osc.frequency.setValueAtTime(freq, t);
+
+  filter.type = 'lowpass';
+  filter.frequency.setValueAtTime(3000, t);
+
+  gain.gain.setValueAtTime(0, t);
+  gain.gain.linearRampToValueAtTime(0.35, t + 0.01);
+  gain.gain.exponentialRampToValueAtTime(0.18, t + duration * 0.5);
+  gain.gain.exponentialRampToValueAtTime(0.001, t + duration);
+
+  // Add a second oscillator for richer piano-like tone
+  const osc2 = ac.createOscillator();
+  osc2.type = 'sine';
+  osc2.frequency.setValueAtTime(freq * 2, t);
+  const gain2 = ac.createGain();
+  gain2.gain.setValueAtTime(0.08, t);
+  gain2.gain.exponentialRampToValueAtTime(0.001, t + duration * 0.5);
+  osc2.connect(gain2);
+  gain2.connect(ac.destination);
+  osc2.start(t);
+  osc2.stop(t + duration);
+
+  osc.connect(filter);
+  filter.connect(gain);
+  gain.connect(ac.destination);
+  osc.start(t);
+  osc.stop(t + duration);
+}
+
+// ══════════════════════════════════════════════════════
+//  MELODIES  (notas e ritmos corrigidos conforme partituras)
+//
+//  Referência rítmica a ~72 BPM:
+//  Mínima        = 1.66s   (2 tempos)
+//  Semínima      = 0.83s   (1 tempo)
+//  Semínima pont.= 1.25s   (1.5 tempos)
+//  Colcheia      = 0.42s   (½ tempo)
+//  Semicolcheia  = 0.21s   (¼ tempo)
+// ══════════════════════════════════════════════════════
+const SC  = 0.21;   // semicolcheia
+const CL  = 0.42;   // colcheia
+const SM  = 0.83;   // semínima
+const SMP = 1.25;   // semínima pontuada
+const MI  = 1.66;   // mínima
+
+const MELODIES = [
+  {
+    id: 0,
+    name: 'Hurrian Hymn',
+    //
+    // COMPASSO 1 (3/4): 8 semicolcheias — E5 F5 E5 F5 E5 F5 E5 F5
+    // COMPASSO 2 (3/4): 8 colcheias    — F5 E5 D5 C5 C5 B4 A4 F4
+    //
+    measures: [
+      {
+        label: 'Compasso 1 — Semicolcheias oscilantes (Mi–Fá)',
+        // 8 semicolcheias: E5 F5 E5 F5 E5 F5 E5 F5
+        notes: [
+          ['E5',SC],['F5',SC],['E5',SC],['F5',SC],
+          ['E5',SC],['F5',SC],['E5',SC],['F5',SC],
+        ]
+      },
+      {
+        label: 'Compasso 2 — Colcheias descendentes (Fá→Fá)',
+        // 8 colcheias: F5 E5 D5 C5 C5 B4 A4 F4
+        notes: [
+          ['F5',CL],['E5',CL],['D5',CL],['C5',CL],
+          ['C5',CL],['B4',CL],['A4',CL],['F4',CL],
+        ]
+      },
+    ],
+    full: [
+      // Compasso 1 — 8 semicolcheias
+      ['E5',SC],['F5',SC],['E5',SC],['F5',SC],
+      ['E5',SC],['F5',SC],['E5',SC],['F5',SC],
+      // Compasso 2 — 8 colcheias
+      ['F5',CL],['E5',CL],['D5',CL],['C5',CL],
+      ['C5',CL],['B4',CL],['A4',CL],['F4',CL],
+    ]
+  },
+
+  {
+    id: 1,
+    name: 'Sonata Nº16 — Mozart',
+    //
+    // COMPASSO 1: Mínima C5 | Semínima E5 | Semínima G5
+    // COMPASSO 2: Semínima Pontuada B4 | Semicolcheia C5 D5 | Semínima C5
+    // COMPASSO 3: Mínima A5 | Semínima G5 | Semínima C6
+    // COMPASSO 4: Semínima G5 | Colcheia F5 | Semicolcheia E5 F5 | Semínima E5
+    //
+    measures: [
+      {
+        label: 'Compasso 1 — Tema em Dó Maior',
+        // Mínima C5, Semínima E5, Semínima G5
+        notes: [['C5',MI],['E5',SM],['G5',SM]]
+      },
+      {
+        label: 'Compasso 2 — Giro melódico pontuado',
+        // Semínima Pont. B4, Semicolcheia C5 D5, Semínima C5
+        notes: [['B4',SMP],['C5',SC],['D5',SC],['C5',SM]]
+      },
+      {
+        label: 'Compasso 3 — Ascensão ao agudo',
+        // Mínima A5, Semínima G5, Semínima C6
+        notes: [['A5',MI],['G5',SM],['C6',SM]]
+      },
+      {
+        label: 'Compasso 4 — Ornamento e resolução',
+        // Semínima G5, Colcheia F5, Semicolcheia E5 F5, Semínima E5
+        notes: [['G5',SM],['F5',CL],['E5',SC],['F5',SC],['E5',SM]]
+      },
+    ],
+    full: [
+      // Compasso 1
+      ['C5',MI],['E5',SM],['G5',SM],
+      // Compasso 2
+      ['B4',SMP],['C5',SC],['D5',SC],['C5',SM],
+      // Compasso 3
+      ['A5',MI],['G5',SM],['C6',SM],
+      // Compasso 4
+      ['G5',SM],['F5',CL],['E5',SC],['F5',SC],['E5',SM],
+    ]
+  },
+
+  {
+    id: 2,
+    name: '5ª Sinfonia — Beethoven',
+    //
+    // COMPASSO 1: Semínima G4 G4 G4 | Mínima Eb4
+    // COMPASSO 2: Semínima F4 F4 F4 | Mínima D4
+    // (repetido para o puzzle ter 4 peças)
+    //
+    measures: [
+      {
+        label: 'Compasso 1 — Motivo do Destino (Sol–Mi♭)',
+        // 3 semínimas + mínima
+        notes: [['G4',SM],['G4',SM],['G4',SM],['Eb4',MI]]
+      },
+      {
+        label: 'Compasso 2 — Eco do motivo (Fá–Ré)',
+        // 3 semínimas + mínima
+        notes: [['F4',SM],['F4',SM],['F4',SM],['D4',MI]]
+      },
+      {
+        label: 'Compasso 3 — Retorno do Destino',
+        notes: [['G4',SM],['G4',SM],['G4',SM],['Eb4',MI]]
+      },
+      {
+        label: 'Compasso 4 — Resolução final',
+        notes: [['F4',SM],['F4',SM],['F4',SM],['D4',MI]]
+      },
+    ],
+    full: [
+      // Compasso 1
+      ['G4',SM],['G4',SM],['G4',SM],['Eb4',MI],
+      // Compasso 2
+      ['F4',SM],['F4',SM],['F4',SM],['D4',MI],
+      // Compasso 3
+      ['G4',SM],['G4',SM],['G4',SM],['Eb4',MI],
+      // Compasso 4
+      ['F4',SM],['F4',SM],['F4',SM],['D4',MI],
+    ]
+  }
+];
+
+// ══════════════════════════════════════════════════════
+//  PIANO KEYBOARD  (Oitavas 4, 5, 6 — cobre todas as notas das melodias)
+// ══════════════════════════════════════════════════════
+const WHITE_NOTES = ['C','D','E','F','G','A','B'];
+// index 0=C,1=D,2=E,3=F,4=G,5=A,6=B
+// Black keys sit after white key at index: C#/Db after C(0), D#/Eb after D(1), F#/Gb after F(3), G#/Ab after G(4), A#/Bb after A(5)
+const BLACK_AFTER = { 0:'C#', 1:'Eb', 3:'F#', 4:'G#', 5:'A#' };
+
+const OCTAVES = [4, 5, 6];
+
+function buildPiano() {
+  const piano = document.getElementById('piano');
+  piano.innerHTML = '';
+
+  let whiteIndex = 0;
+  OCTAVES.forEach(oct => {
+    WHITE_NOTES.forEach((note, i) => {
+      const fullNote = note + oct;
+      const whiteEl = document.createElement('div');
+      whiteEl.className = 'white-key';
+      whiteEl.dataset.note = fullNote;
+      whiteEl.innerHTML = `<span class="key-label">${note}${oct}</span>`;
+      whiteEl.style.left = (whiteIndex * 52) + 'px';
+      whiteEl.addEventListener('mousedown', () => triggerKey(fullNote, whiteEl));
+      piano.appendChild(whiteEl);
+
+      // Black key after this white key?
+      const blackNote = BLACK_AFTER[i];
+      if (blackNote) {
+        const fullBlack = blackNote + oct;
+        const blackEl = document.createElement('div');
+        blackEl.className = 'black-key';
+        blackEl.dataset.note = fullBlack;
+        blackEl.innerHTML = `<span class="key-label">${blackNote}${oct}</span>`;
+        blackEl.style.left = (whiteIndex * 52 + 34) + 'px';
+        blackEl.addEventListener('mousedown', (e) => { e.stopPropagation(); triggerKey(fullBlack, blackEl); });
+        piano.appendChild(blackEl);
+      }
+      whiteIndex++;
+    });
+  });
+
+  // Piano total width
+  piano.style.width = (whiteIndex * 52) + 'px';
+}
+
+function triggerKey(note, el) {
+  playNote(note, 0.8);
+  el.classList.add('active', 'playing-pulse');
+  setTimeout(() => el.classList.remove('active', 'playing-pulse'), 800);
+}
+
+function highlightKey(note) {
+  const el = document.querySelector(`[data-note="${note}"]`);
+  if (el) {
+    el.classList.add('active');
+    setTimeout(() => el.classList.remove('active'), 350);
+  }
+}
+
+// ══════════════════════════════════════════════════════
+//  PIANO PLAYBACK
+// ══════════════════════════════════════════════════════
+let selectedMelody = -1;
+let playbackTimeout = null;
+let isPlaying = false;
+
+function selectMelody(idx) {
+  stopPlay();
+  selectedMelody = idx;
+  document.querySelectorAll('.melody-card').forEach((c, i) => {
+    c.classList.toggle('selected', i === idx);
+  });
+  const m = MELODIES[idx];
+  document.getElementById('piano-status').textContent = `Selecionado: ${m.name}`;
+}
+
+function togglePlay() {
+  if (isPlaying) { stopPlay(); return; }
+  if (selectedMelody < 0) {
+    document.getElementById('piano-status').textContent = '⚠ Selecione uma melodia primeiro';
+    return;
+  }
+  startPlay();
+}
+
+function startPlay() {
+  const m = MELODIES[selectedMelody];
+  const btn = document.getElementById('play-btn');
+  btn.classList.add('playing');
+  btn.textContent = '⏸ Pausar';
+  isPlaying = true;
+
+  const ac = getCtx();
+  let t = ac.currentTime + 0.1;
+  const noteSpeed = 1.0;
+
+  m.full.forEach(([note, dur]) => {
+    const startT = t;
+    playNote(note, dur * noteSpeed, t);
+    // Schedule highlight
+    const delay = (startT - ac.currentTime) * 1000;
+    setTimeout(() => {
+      if (!isPlaying) return;
+      highlightKey(note);
+      document.getElementById('piano-status').textContent = `♪ ${note}`;
+    }, delay);
+    t += dur * noteSpeed + 0.05;
+  });
+
+  // Stop after done
+  const totalDur = m.full.reduce((s,[,d]) => s + d * noteSpeed + 0.05, 0) * 1000 + 200;
+  playbackTimeout = setTimeout(() => {
+    stopPlay();
+    document.getElementById('piano-status').textContent = `✓ Reprodução concluída — ${m.name}`;
+  }, totalDur);
+}
+
+function stopPlay() {
+  isPlaying = false;
+  clearTimeout(playbackTimeout);
+  const btn = document.getElementById('play-btn');
+  btn.classList.remove('playing');
+  btn.textContent = '▶ Reproduzir Melodia';
+}
+
+// ══════════════════════════════════════════════════════
+//  PUZZLE
+// ══════════════════════════════════════════════════════
+let currentPuzzle = 0;
+let puzzleOrder = []; // shuffled indices
+let answerSlots = [];  // current answers by slot
+let scores = { 0: [], 1: [], 2: [] };
+
+function selectPuzzle(idx) {
+  currentPuzzle = idx;
+  document.querySelectorAll('.puz-sel-btn').forEach((b, i) => {
+    b.classList.toggle('active', i === idx);
+  });
+  initPuzzle();
+}
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function initPuzzle() {
+  const m = MELODIES[currentPuzzle];
+  const n = m.measures.length;
+  puzzleOrder = shuffle([...Array(n).keys()]);
+  answerSlots = Array(n).fill(null);
+
+  renderPool();
+  renderAnswer();
+  document.getElementById('puzzle-feedback').className = 'puzzle-feedback';
+  renderScore();
+}
+
+function renderPool() {
+  const pool = document.getElementById('pool-slots');
+  pool.innerHTML = '';
+  puzzleOrder.forEach(origIdx => {
+    const m = MELODIES[currentPuzzle];
+    const measure = m.measures[origIdx];
+    const piece = createMeasurePiece(origIdx, measure);
+    pool.appendChild(piece);
+  });
+}
+
+function renderAnswer() {
+  const answer = document.getElementById('answer-slots');
+  const m = MELODIES[currentPuzzle];
+  answer.innerHTML = '';
+  for (let i = 0; i < m.measures.length; i++) {
+    const slot = document.createElement('div');
+    slot.className = 'measure-slot';
+    slot.dataset.slot = i;
+    slot.textContent = `Posição ${i + 1}`;
+
+    slot.addEventListener('dragover', e => { e.preventDefault(); slot.classList.add('drag-over'); });
+    slot.addEventListener('dragleave', () => slot.classList.remove('drag-over'));
+    slot.addEventListener('drop', e => {
+      e.preventDefault();
+      slot.classList.remove('drag-over');
+      const origIdx = parseInt(e.dataTransfer.getData('text/plain'));
+      dropOnSlot(i, origIdx, slot);
+    });
+
+    if (answerSlots[i] !== null) {
+      const measure = m.measures[answerSlots[i]];
+      slot.innerHTML = '';
+      slot.style.padding = '0';
+      slot.style.border = '1px solid var(--border)';
+      slot.appendChild(createMeasurePiece(answerSlots[i], measure, true, i));
+    }
+
+    answer.appendChild(slot);
+  }
+}
+
+function createMeasurePiece(origIdx, measure, inSlot = false, slotIdx = null) {
+  const piece = document.createElement('div');
+  piece.className = 'measure-piece';
+  piece.draggable = true;
+  piece.dataset.origIdx = origIdx;
+  if (inSlot) {
+    piece.style.margin = '0';
+    piece.style.borderRadius = '8px';
+    piece.style.height = '100%';
+  }
+
+  piece.innerHTML = `
+    <div class="measure-label">${measure.label}</div>
+    <button class="measure-play-btn" data-orig="${origIdx}">▶</button>
+  `;
+
+  piece.querySelector('.measure-play-btn').addEventListener('click', e => {
+    e.stopPropagation();
+    playMeasure(origIdx);
+  });
+
+  piece.addEventListener('dragstart', e => {
+    e.dataTransfer.setData('text/plain', origIdx);
+    piece.classList.add('dragging');
+    // Remove from slot if dragging out
+    if (inSlot && slotIdx !== null) {
+      answerSlots[slotIdx] = null;
+    }
+  });
+
+  piece.addEventListener('dragend', () => {
+    piece.classList.remove('dragging');
+    renderPool();
+    renderAnswer();
+  });
+
+  return piece;
+}
+
+function dropOnSlot(slotIdx, origIdx, slotEl) {
+  // Find if origIdx was in another slot and clear it
+  answerSlots = answerSlots.map(v => v === origIdx ? null : v);
+  // Remove from pool (it's now in answer)
+  answerSlots[slotIdx] = origIdx;
+  renderPool();
+  renderAnswer();
+}
+
+function renderPool() {
+  const pool = document.getElementById('pool-slots');
+  pool.innerHTML = '';
+  const m = MELODIES[currentPuzzle];
+  const inAnswer = new Set(answerSlots.filter(v => v !== null));
+
+  puzzleOrder.forEach(origIdx => {
+    if (!inAnswer.has(origIdx)) {
+      const measure = m.measures[origIdx];
+      const piece = createMeasurePiece(origIdx, measure);
+      pool.appendChild(piece);
+    }
+  });
+
+  if (pool.children.length === 0) {
+    const empty = document.createElement('div');
+    empty.style.cssText = 'padding:20px;text-align:center;color:var(--text-dim);font-size:0.85rem';
+    empty.textContent = 'Todos os compassos foram colocados →';
+    pool.appendChild(empty);
+  }
+}
+
+function playMeasure(origIdx) {
+  const m = MELODIES[currentPuzzle];
+  const measure = m.measures[origIdx];
+  const ac = getCtx();
+  let t = ac.currentTime + 0.05;
+  measure.notes.forEach(([note, dur]) => {
+    playNote(note, dur, t);
+    t += dur + 0.04;
+  });
+}
+
+function verifyPuzzle() {
+  const m = MELODIES[currentPuzzle];
+  const n = m.measures.length;
+
+  // Check all slots filled
+  if (answerSlots.some(v => v === null)) {
+    const fb = document.getElementById('puzzle-feedback');
+    fb.className = 'puzzle-feedback wrong';
+    fb.textContent = '⚠ Preencha todos os espaços antes de verificar!';
+    return;
+  }
+
+  // Correct order: answerSlots[i] should === i
+  const correct = answerSlots.every((v, i) => v === i);
+  const fb = document.getElementById('puzzle-feedback');
+
+  if (correct) {
+    fb.className = 'puzzle-feedback correct';
+    fb.textContent = '🎉 Perfeito! Você ordenou os compassos corretamente. Excelente ouvido musical!';
+    scores[currentPuzzle].push(true);
+    // Play the full melody as reward
+    setTimeout(() => {
+      selectMelody(currentPuzzle);
+      startPlay();
+    }, 600);
+  } else {
+    fb.className = 'puzzle-feedback wrong';
+    // Show which positions are wrong
+    const wrongPositions = answerSlots
+      .map((v, i) => v !== i ? i + 1 : null)
+      .filter(Boolean);
+    fb.textContent = `❌ Não está certo. Verifique as posições: ${wrongPositions.join(', ')}. Tente novamente!`;
+    scores[currentPuzzle].push(false);
+  }
+
+  renderScore();
+}
+
+function resetPuzzle() {
+  initPuzzle();
+}
+
+function renderScore() {
+  const sc = scores[currentPuzzle];
+  const disp = document.getElementById('score-display');
+  disp.innerHTML = sc.map(v =>
+    `<div class="score-dot ${v ? 'correct' : 'wrong'}" title="${v ? 'Correto' : 'Errado'}"></div>`
+  ).join('');
+}
+
+// ══════════════════════════════════════════════════════
+//  NAV
+// ══════════════════════════════════════════════════════
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('sec-' + id).classList.add('active');
+  event.currentTarget.classList.add('active');
+
+  if (id === 'puzzle') {
+    initPuzzle();
+  }
+}
+
+// ══════════════════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════════════════
+buildPiano();
+selectMelody(0);
+selectPuzzle(0);
+</script>
+</body>
+</html>
